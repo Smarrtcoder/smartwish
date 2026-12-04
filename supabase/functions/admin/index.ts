@@ -110,6 +110,10 @@ async function countRows(table: string) {
   return count ?? 0;
 }
 
+function firstOrSingle(value: unknown) {
+  return Array.isArray(value) ? value[0] ?? null : value;
+}
+
 async function dashboard() {
   const now = Date.now();
   const activeSince = new Date(now - ACTIVE_WINDOW_SECONDS * 1000).toISOString();
@@ -204,6 +208,7 @@ async function dashboard() {
     visitCounts.map((row: { anon_id: string; visits: number }) => [row.anon_id, Number(row.visits)]),
   );
 
+
   return {
     generatedAt: new Date(now).toISOString(),
     overview: {
@@ -228,7 +233,7 @@ async function dashboard() {
       browser: session.browser,
     })),
     visits: visits.map((visit: Record<string, any>) => {
-      const session = Array.isArray(visit.visitor_sessions) ? visit.visitor_sessions[0] : visit.visitor_sessions;
+      const session = firstOrSingle(visit.visitor_sessions);
       return {
         id: visit.id,
         anonId: visit.anon_id,
@@ -297,7 +302,8 @@ Deno.serve(async (req) => {
     }
   } catch (cause) {
     if (cause instanceof RequestError) return json({ error: cause.message }, cause.status);
-    console.error("admin request failed", cause);
-    return json({ error: "Something went wrong. Please try again." }, 500);
+    const message = cause instanceof Error ? cause.message : String(cause);
+    console.error("admin request failed", message);
+    return json({ error: `Admin error: ${message}` }, 500);
   }
 });
