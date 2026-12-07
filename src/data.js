@@ -3,7 +3,7 @@
 
 export const PASSWORD = "01022007";
 
-import musicUrl from "./assets/music.mp3";
+const musicUrl = "https://res.cloudinary.com/pfrukuux/video/upload/v1796673518/audio.mp3";
 import heroUrl from "./assets/hero.jpg";
 import photo1 from "./assets/photo1.jpg";
 import photo2 from "./assets/photo2.jpg";
