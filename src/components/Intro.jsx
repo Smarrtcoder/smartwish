@@ -62,6 +62,23 @@ function Curtain({ side, open }) {
   );
 }
 
+function CountUp({ to = 248, duration = 3200 }) {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    let raf;
+    const start = performance.now();
+    const tick = (t) => {
+      const progress = Math.min((t - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * to));
+      if (progress < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [to, duration]);
+  return <span className="tabular-nums">{value}</span>;
+}
+
 export default function Intro({ onUnlock, onMusicStart }) {
   const [stage, setStage] = useState("loader"); // loader | lock | name
   const [open, setOpen] = useState(false);
@@ -150,6 +167,26 @@ export default function Intro({ onUnlock, onMusicStart }) {
             </div>
 
             {!open && <StarField count={40} />}
+            <div className="absolute bottom-5 sm:bottom-8 left-1/2 z-20 -translate-x-1/2 text-center pointer-events-none px-4">
+              <motion.p className="font-body text-[10px] sm:text-xs tracking-[0.35em] uppercase text-[#c9c1ea]"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 1 }}>
+                Time Taken To Build This Surprise
+              </motion.p>
+              <motion.div className="relative inline-block mt-1"
+                initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, duration: 1, ease: "easeOut" }}>
+                <motion.span className="absolute -inset-4 sm:-inset-6 rounded-full blur-xl pointer-events-none" aria-hidden="true"
+                  style={{ background: "radial-gradient(circle, rgba(245,196,81,0.4), rgba(244,114,182,0.22) 55%, transparent 75%)" }}
+                  animate={{ opacity: [0.55, 1, 0.55] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
+                <p className="relative font-serif-display text-4xl sm:text-6xl font-bold grad-gold gold-glow leading-none"
+                  style={{ textShadow: "0 0 30px rgba(245,196,81,0.55), 0 0 60px rgba(244,114,182,0.3)" }}>
+                  <CountUp to={248} />
+                </p>
+              </motion.div>
+              <p className="font-body text-xs sm:text-sm tracking-[0.3em] uppercase text-[#f5c451] mt-1"
+                style={{ textShadow: "0 0 12px rgba(245,196,81,0.5)" }}>
+                Days
+              </p>
+            </div>
             <Curtain side="left" open={open} />
             <Curtain side="right" open={open} />
             {butterflies && !lockReady && <ButterflyTransition onDone={() => setLockReady(true)} />}

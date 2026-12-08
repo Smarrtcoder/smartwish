@@ -4,7 +4,7 @@
 export const PASSWORD = "01022007";
 
 const musicUrl = "https://res.cloudinary.com/pfrukuux/video/upload/v1796673518/audio.mp3";
-import heroUrl from "./assets/hero.jpg";
+const heroUrl = "https://res.cloudinary.com/pfrukuux/image/upload/v1796727321/IMG_20261208_16222378.jpg";
 import photo1 from "./assets/photo1.jpg";
 import photo2 from "./assets/photo2.jpg";
 import photo3 from "./assets/photo3.jpg";
@@ -21,21 +21,53 @@ export const ASSETS = {
   photos: [
     {
       src: photo1,
-      caption: "sunshine & smiles",
+      caption: "Birthday",
       rotate: -5,
       objectPos: "center 26%",
     },
     {
-      src: photo2,
-      caption: "college days",
+      src: heroUrl,
+      caption: "Happy",
+      rotate: 4,
+      objectPos: "center 20%",
+    },
+    {
+      src: photo3,
+      caption: "ARSHIA",
+      rotate: -3,
+      objectPos: "center top",
+    },
+    {
+      src: photo4,
+      caption: "night vibes",
+      rotate: 6,
+      objectPos: "center 22%",
+    },
+    {
+      src: photo5,
+      caption: "little moments",
+      rotate: -6,
+      objectPos: "center 30%",
+    },
+  ],
+  galleryPhotos: [
+    {
+      src: "https://res.cloudinary.com/pfrukuux/image/upload/v1796727322/IMG_20261208_16221479.jpg",
+      caption: null,
+      rotate: -5,
+      objectPos: "center 22%",
+    },
+    {
+      src: "https://res.cloudinary.com/pfrukuux/image/upload/v1796727321/IMG_20261208_162252.jpg",
+      caption: null,
       rotate: 4,
       objectPos: "center 18%",
     },
     {
-      src: photo3,
-      caption: "park evenings",
+      src: "https://res.cloudinary.com/pfrukuux/image/upload/v1796727321/IMG_20261208_16214082.jpg",
+      caption: null,
       rotate: -3,
-      objectPos: "center 14%",
+      objectPos: "center 12%",
     },
     {
       src: photo4,

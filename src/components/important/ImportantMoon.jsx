@@ -23,15 +23,10 @@ const BURST_SPARKS = Array.from({ length: 10 }, (_, i) => {
   return { id: i, x: Math.cos(angle) * 62, y: Math.sin(angle) * 62, size: 3 + (i % 2) * 2 };
 });
 
-const CLOUD_PATH =
-  "M60 100 C30 100 12 80 24 62 C6 50 20 26 44 32 C50 10 90 6 104 30 C116 12 156 12 162 36 C182 28 204 44 196 66 C230 68 232 100 200 100 Z";
-
 const MOON_GLOW_SOFT = "0 0 18px 2px rgba(245,196,81,0.35), 0 0 46px 8px rgba(147,197,253,0.18)";
 const MOON_GLOW_STRONG = "0 0 30px 6px rgba(245,196,81,0.6), 0 0 70px 14px rgba(147,197,253,0.3)";
 const UNLOCKED_GLOW_SOFT = "0 0 22px 4px rgba(255,226,140,0.5), 0 0 56px 12px rgba(245,196,81,0.28)";
 const UNLOCKED_GLOW_STRONG = "0 0 40px 10px rgba(255,236,170,0.85), 0 0 90px 24px rgba(245,196,81,0.45)";
-const CLOUD_GLOW_SOFT = "drop-shadow(0 0 10px rgba(245,196,81,0.4))";
-const CLOUD_GLOW_STRONG = "drop-shadow(0 0 22px rgba(245,196,81,0.75))";
 
 function NeonRings() {
   return (
@@ -79,6 +74,24 @@ function UnlockSparkBurst() {
           transition={{ duration: 1.4, ease: "easeOut" }} />
       ))}
     </div>
+  );
+}
+
+function CircularText() {
+  return (
+    <motion.div className="absolute -inset-6 sm:-inset-8 pointer-events-none" aria-hidden="true"
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.5, delay: 0.6 }}>
+      <motion.svg viewBox="0 0 100 100" className="h-full w-full overflow-visible"
+        style={{ filter: "drop-shadow(0 0 4px rgba(245,196,81,0.65)) drop-shadow(0 0 10px rgba(245,196,81,0.35))" }}
+        animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }}>
+        <defs>
+          <path id="moonTextCircle" d="M50,50 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none" />
+        </defs>
+        <text className="font-serif-display" fill="#f5c451" fontSize="8.5" letterSpacing="1.5">
+          <textPath href="#moonTextCircle">OPEN THIS AT LAST ✦ OPEN THIS AT LAST ✦</textPath>
+        </text>
+      </motion.svg>
+    </motion.div>
   );
 }
 
@@ -151,43 +164,10 @@ function MoonOrb({ unlocked }) {
   );
 }
 
-function CloudBubble() {
-  return (
-    <motion.div
-      className="relative w-44 sm:w-52"
-      animate={{ y: [0, -6, 0] }}
-      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <motion.div
-        className="relative"
-        animate={{ filter: [CLOUD_GLOW_SOFT, CLOUD_GLOW_STRONG, CLOUD_GLOW_SOFT] }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <svg viewBox="0 0 240 110" className="w-full h-auto" aria-hidden="true">
-          <defs>
-            <linearGradient id="importantCloudFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#fffdf5" stopOpacity="0.96" />
-              <stop offset="100%" stopColor="#f1e2ff" stopOpacity="0.88" />
-            </linearGradient>
-          </defs>
-          <path d={CLOUD_PATH} fill="url(#importantCloudFill)" stroke="rgba(255,240,200,0.9)" strokeWidth="1.5" />
-        </svg>
-        <motion.span
-          className="absolute inset-0 flex items-center justify-center pb-1 font-serif-display text-xs sm:text-sm font-semibold whitespace-nowrap text-[#2b1d4d]"
-          animate={{ textShadow: ["0 0 0px rgba(245,196,81,0)", "0 0 10px rgba(245,196,81,0.75)", "0 0 0px rgba(245,196,81,0)"] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          Open This At Last ☁️
-        </motion.span>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export default function ImportantMoon({ unlocked }) {
   return (
-    <div className="flex flex-col items-start gap-6 sm:gap-7">
-      <CloudBubble />
+    <div className="relative w-16 h-16 sm:w-20 sm:h-20">
+      <CircularText />
       <MoonOrb unlocked={unlocked} />
     </div>
   );

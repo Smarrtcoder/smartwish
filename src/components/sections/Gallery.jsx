@@ -11,7 +11,7 @@ export default function Gallery() {
       <Header emoji="📸" title="Little Moments" subtitle="A scrapbook of smiles worth keeping forever." />
 
       <div className="max-w-5xl mx-auto flex flex-wrap justify-center gap-8 md:gap-12">
-        {ASSETS.photos.map((p, i) => (
+        {ASSETS.galleryPhotos.map((p, i) => (
           <motion.div key={i} className="relative"
             initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }} transition={{ delay: i * 0.08, type: "spring", stiffness: 70, damping: 14 }}>
@@ -25,8 +25,8 @@ export default function Gallery() {
               transition={{ duration: 6 + i, repeat: Infinity, ease: "easeInOut" }}
               whileHover={{ scale: 1.07, rotate: 0, zIndex: 20, boxShadow: "0 24px 60px rgba(236,72,153,0.4)" }}
               onClick={() => setActive(p.src)}>
-              <img src={p.src} alt={p.caption} loading="lazy" decoding="async" className="w-44 sm:w-52 h-60 sm:h-72 object-cover rounded-lg" />
-              <p className="font-hand text-xl text-center text-[#f5c451] absolute bottom-2 left-0 right-0">{p.caption}</p>
+              <img src={p.src} alt={p.caption || "Little moment"} loading="lazy" decoding="async" className="w-44 sm:w-52 h-60 sm:h-72 object-cover rounded-lg" style={{ objectPosition: p.objectPos || "center 25%" }} />
+              {p.caption && <p className="font-hand text-xl text-center text-[#f5c451] absolute bottom-2 left-0 right-0">{p.caption}</p>}
             </motion.div>
           </motion.div>
         ))}
