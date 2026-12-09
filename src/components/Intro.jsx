@@ -62,10 +62,9 @@ function Curtain({ side, open }) {
   );
 }
 
-function CountUp({ to = 248, duration = 9500, start = false }) {
+function CountUp({ to = 248, duration = 9500 }) {
   const [value, setValue] = useState(0);
   useEffect(() => {
-    if (!start) return undefined;
     let raf;
     const start = performance.now();
     const tick = (t) => {
@@ -76,7 +75,7 @@ function CountUp({ to = 248, duration = 9500, start = false }) {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [to, duration, start]);
+  }, [to, duration]);
   return <span className="tabular-nums">{value}</span>;
 }
 
@@ -180,7 +179,7 @@ export default function Intro({ onUnlock, onMusicStart }) {
                   animate={{ opacity: [0.55, 1, 0.55] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
                 <p className="relative font-serif-display text-4xl sm:text-6xl font-bold grad-gold gold-glow leading-none"
                   style={{ textShadow: "0 0 30px rgba(245,196,81,0.55), 0 0 60px rgba(244,114,182,0.3)" }}>
-                  <CountUp to={248} start={lockReady} />
+                  <CountUp to={248} />
                 </p>
               </motion.div>
               <p className="font-body text-xs sm:text-sm tracking-[0.3em] uppercase text-[#f5c451] mt-1"
