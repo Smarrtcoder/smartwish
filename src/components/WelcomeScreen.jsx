@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Headphones, Heart, Music2, Sparkles, Star } from "lucide-react";
+import { Headphones, Heart, Music2, Sparkles, Star, WandSparkles } from "lucide-react";
 
 const PARTICLES = [
   { x: 8, y: 18, size: 2, delay: 0.2 },
@@ -22,12 +22,19 @@ const DOODLES = [
   { type: "music", className: "welcome-doodle-music" },
   { type: "heart", className: "welcome-doodle-heart" },
   { type: "star", className: "welcome-doodle-star" },
+  { type: "wand", className: "welcome-doodle-wand" },
+  { type: "sparkle", className: "welcome-doodle-sparkle" },
+  { type: "note", className: "welcome-doodle-note" },
+  { type: "tiny-heart", className: "welcome-doodle-tiny-heart" },
 ];
 
 function Doodle({ type }) {
   if (type === "headphones") return <Headphones size={34} strokeWidth={1.25} />;
   if (type === "music") return <Music2 size={24} strokeWidth={1.25} />;
-  if (type === "heart") return <Heart size={22} strokeWidth={1.25} />;
+  if (type === "heart" || type === "tiny-heart") return <Heart size={type === "tiny-heart" ? 16 : 22} strokeWidth={1.25} />;
+  if (type === "wand") return <WandSparkles size={23} strokeWidth={1.25} />;
+  if (type === "sparkle") return <Sparkles size={22} strokeWidth={1.25} />;
+  if (type === "note") return <Music2 size={18} strokeWidth={1.25} />;
   return <Star size={20} strokeWidth={1.25} />;
 }
 
@@ -134,7 +141,7 @@ export default function WelcomeScreen({ onReady }) {
               animate={{ opacity: 1, y: 0, letterSpacing: "0.42em" }}
               transition={{ duration: 1.1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span /> Before the surprise <span />
+              <span /> Before you move ahead <span />
             </motion.div>
 
             <div className="welcome-title-wrap">

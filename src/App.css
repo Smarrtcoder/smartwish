@@ -148,8 +148,15 @@
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-wrap: balance;
-  color: #faf9ff;
-  text-shadow: 0 0 32px rgba(196, 181, 253, 0.25), 0 12px 40px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(112deg, #fff9ff 0%, #ddd6fe 25%, #f9a8d4 48%, #a5f3fc 72%, #fff9ff 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.38);
+  filter: drop-shadow(0 0 18px rgba(196, 181, 253, 0.22)) drop-shadow(0 12px 40px rgba(0, 0, 0, 0.35));
+  animation: welcomeTextFlow 11s ease-in-out infinite;
 }
 
 .welcome-title-gradient {
@@ -166,12 +173,17 @@
 
 .welcome-title-sweep {
   position: absolute;
-  inset: 0;
+  inset: -16% -14%;
+  border-radius: 999px;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%);
-  background-size: 220% 100%;
+  background: linear-gradient(105deg, transparent 24%, rgba(103, 232, 249, 0.22) 43%, rgba(255, 255, 255, 0.82) 50%, rgba(249, 168, 212, 0.26) 57%, transparent 76%);
+  background-size: 240% 100%;
+  filter: blur(10px) saturate(140%);
+  opacity: 0.55;
   mix-blend-mode: screen;
-  animation: welcomeSweep 5.5s ease-in-out 1.9s infinite;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  animation: welcomeSweep 6.5s ease-in-out 1.9s infinite;
 }
 
 .welcome-message {
@@ -314,6 +326,31 @@
   color: rgba(245, 196, 81, 0.78);
 }
 
+.welcome-doodle-wand {
+  top: 42%;
+  left: clamp(4%, 8vw, 12%);
+  color: rgba(196, 181, 253, 0.7);
+  transform: rotate(22deg);
+}
+
+.welcome-doodle-sparkle {
+  top: 13%;
+  right: clamp(27%, 31vw, 38%);
+  color: rgba(103, 232, 249, 0.72);
+}
+
+.welcome-doodle-note {
+  right: clamp(4%, 8vw, 13%);
+  bottom: 39%;
+  color: rgba(245, 196, 81, 0.76);
+}
+
+.welcome-doodle-tiny-heart {
+  top: 37%;
+  right: clamp(7%, 12vw, 16%);
+  color: rgba(249, 168, 212, 0.7);
+}
+
 .welcome-swirl {
   position: absolute;
   z-index: 1;
@@ -331,6 +368,11 @@
 .welcome-swirl-right {
   right: -2%;
   top: 8%;
+}
+
+@keyframes welcomeTextFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 @keyframes welcomeGradient {
@@ -402,6 +444,28 @@
     bottom: 13%;
   }
 
+  .welcome-doodle-wand {
+    top: 41%;
+    left: 3%;
+    transform: scale(0.8) rotate(22deg);
+  }
+
+  .welcome-doodle-sparkle {
+    top: 11%;
+    right: 24%;
+    transform: scale(0.78);
+  }
+
+  .welcome-doodle-note {
+    right: 4%;
+    bottom: 34%;
+  }
+
+  .welcome-doodle-tiny-heart {
+    top: 34%;
+    right: 6%;
+  }
+
   .welcome-swirl {
     width: 170px;
     height: 170px;
@@ -420,6 +484,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .welcome-title,
   .welcome-title-gradient,
   .welcome-title-sweep,
   .welcome-button-shine {

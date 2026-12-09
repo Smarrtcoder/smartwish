@@ -62,7 +62,7 @@ function Curtain({ side, open }) {
   );
 }
 
-function CountUp({ to = 248, duration = 3200 }) {
+function CountUp({ to = 248, duration = 9500 }) {
   const [value, setValue] = useState(0);
   useEffect(() => {
     let raf;
