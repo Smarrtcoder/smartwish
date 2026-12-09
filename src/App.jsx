@@ -3,6 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import Lenis from "lenis";
 import "@/App.css";
 import Intro from "@/components/Intro";
+import WelcomeScreen from "@/components/WelcomeScreen";
 import { LivingBackground, MediaFlow, Divider } from "@/components/Ambience";
 import { ASSETS } from "@/data";
 import Hero from "@/components/sections/Hero";
@@ -23,6 +24,7 @@ import SecretSmile from "@/components/SecretSmile";
 import { startVisitTracking } from "@/lib/siteTracking";
 
 function App() {
+  const [welcomeReady, setWelcomeReady] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const [storyEntered, setStoryEntered] = useState(false);
   const [inMemories, setInMemories] = useState(false);
@@ -44,6 +46,7 @@ function App() {
 
   useEffect(() => startVisitTracking(), []);
 
+  const handleWelcomeReady = useCallback(() => setWelcomeReady(true), []);
   const handleUnlock = useCallback(() => setUnlocked(true), []);
   const handleStoryEnter = useCallback(() => setStoryEntered(true), []);
 
@@ -61,7 +64,8 @@ function App() {
     <div className="App grain">
       <audio ref={audioRef} src={ASSETS.music} loop preload="auto" />
 
-      {!unlocked && <Intro onUnlock={handleUnlock} onMusicStart={startMusic} />}
+      {!welcomeReady && !unlocked && <WelcomeScreen onReady={handleWelcomeReady} />}
+      {welcomeReady && !unlocked && <Intro onUnlock={handleUnlock} onMusicStart={startMusic} />}
 
       {unlocked && (
         <>

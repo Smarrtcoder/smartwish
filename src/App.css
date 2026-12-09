@@ -3,6 +3,431 @@
   position: relative;
 }
 
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050516;
+  color: #f9f7ff;
+}
+
+.welcome-universe,
+.welcome-vignette,
+.welcome-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.welcome-universe {
+  overflow: hidden;
+  background:
+    radial-gradient(70% 80% at 50% 42%, rgba(50, 32, 128, 0.28), transparent 68%),
+    linear-gradient(145deg, #06051a 0%, #0c0824 48%, #05071a 100%);
+}
+
+.welcome-orb {
+  position: absolute;
+  width: min(62vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(70px) saturate(135%);
+  opacity: 0.62;
+  will-change: transform;
+}
+
+.welcome-orb-one {
+  top: -24%;
+  left: -12%;
+  background: radial-gradient(circle at 52% 48%, rgba(139, 92, 246, 0.72), rgba(91, 33, 182, 0.34) 40%, transparent 72%);
+}
+
+.welcome-orb-two {
+  top: 8%;
+  right: -20%;
+  background: radial-gradient(circle at 45% 50%, rgba(236, 72, 153, 0.58), rgba(34, 211, 238, 0.18) 46%, transparent 72%);
+}
+
+.welcome-orb-three {
+  bottom: -34%;
+  left: 23%;
+  width: min(72vw, 880px);
+  background: radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.4), rgba(192, 132, 252, 0.24) 45%, transparent 72%);
+}
+
+.welcome-liquid-sheen {
+  position: absolute;
+  inset: -35%;
+  background: conic-gradient(from 130deg at 50% 50%, transparent 0deg, rgba(103, 232, 249, 0.12) 48deg, transparent 88deg, rgba(244, 114, 182, 0.1) 180deg, transparent 230deg, rgba(245, 196, 81, 0.08) 300deg, transparent 345deg);
+  filter: blur(35px);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.welcome-grid {
+  opacity: 0.18;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse at center, black 10%, transparent 72%);
+}
+
+.welcome-vignette {
+  background: radial-gradient(ellipse at center, transparent 28%, rgba(2, 3, 15, 0.2) 58%, rgba(2, 3, 15, 0.78) 100%);
+}
+
+.welcome-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.welcome-particle {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: #dffcff;
+  box-shadow: 0 0 8px #67e8f9, 0 0 18px rgba(167, 139, 250, 0.8);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 4;
+  width: min(100% - 40px, 780px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: clamp(56px, 11vh, 120px) 0 clamp(48px, 10vh, 110px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.welcome-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: rgba(226, 232, 255, 0.76);
+  font-size: 0.63rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.welcome-eyebrow span {
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.85));
+}
+
+.welcome-eyebrow span:last-child {
+  background: linear-gradient(90deg, rgba(249, 168, 212, 0.85), transparent);
+}
+
+.welcome-title-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(22px, 4vh, 40px);
+}
+
+.welcome-title-halo {
+  position: absolute;
+  inset: 8% 12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(167, 139, 250, 0.28), rgba(34, 211, 238, 0.08) 42%, transparent 72%);
+  filter: blur(24px);
+}
+
+.welcome-title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(2.7rem, 7vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: #faf9ff;
+  text-shadow: 0 0 32px rgba(196, 181, 253, 0.25), 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.welcome-title-gradient {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  background: linear-gradient(105deg, #f9a8d4 4%, #ddd6fe 38%, #a5f3fc 67%, #f5c451 96%);
+  background-size: 180% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: welcomeGradient 8s ease-in-out infinite;
+}
+
+.welcome-title-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.7) 50%, transparent 65%);
+  background-size: 220% 100%;
+  mix-blend-mode: screen;
+  animation: welcomeSweep 5.5s ease-in-out 1.9s infinite;
+}
+
+.welcome-message {
+  max-width: 600px;
+  margin: clamp(26px, 4vh, 40px) auto 0;
+  color: rgba(235, 232, 255, 0.78);
+  font-size: clamp(0.9rem, 1.8vw, 1.12rem);
+  font-weight: 300;
+  line-height: 1.7;
+  letter-spacing: 0.015em;
+}
+
+.welcome-message strong {
+  color: #c4b5fd;
+  font-weight: 500;
+  text-shadow: 0 0 16px rgba(167, 139, 250, 0.72);
+}
+
+.welcome-message-heart {
+  display: inline-block;
+  margin-left: 4px;
+  color: #f9a8d4;
+  filter: drop-shadow(0 0 10px rgba(249, 168, 212, 0.7));
+}
+
+.welcome-action-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(30px, 5vh, 52px);
+}
+
+.welcome-button {
+  position: relative;
+  min-width: 194px;
+  padding: 16px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 255, 0.52);
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(115deg, rgba(109, 40, 217, 0.76), rgba(219, 39, 119, 0.75) 52%, rgba(37, 99, 235, 0.7));
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.1), 0 12px 34px rgba(76, 29, 149, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  transition: box-shadow 300ms ease, border-color 300ms ease;
+}
+
+.welcome-button:hover {
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 0 0 5px rgba(167, 139, 250, 0.08), 0 16px 42px rgba(219, 39, 119, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.46);
+}
+
+.welcome-button-shine {
+  position: absolute;
+  inset: -20% -60%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.45) 50%, transparent 58%);
+  animation: welcomeButtonShine 4.8s ease-in-out infinite;
+}
+
+.welcome-button-rim {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.welcome-button-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.42);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.welcome-button-label {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-button-label span {
+  display: inline-block;
+  margin-left: 3px;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.75));
+}
+
+.welcome-button-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 13px;
+  color: rgba(226, 232, 255, 0.46);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.welcome-button-note svg {
+  color: #f5c451;
+}
+
+.welcome-doodle {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  color: rgba(216, 180, 254, 0.72);
+  filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.52));
+  pointer-events: none;
+}
+
+.welcome-doodle-headphones {
+  top: 18%;
+  left: clamp(8%, 13vw, 18%);
+  color: rgba(103, 232, 249, 0.72);
+  transform: rotate(-16deg);
+}
+
+.welcome-doodle-music {
+  right: clamp(9%, 15vw, 20%);
+  top: 27%;
+  color: rgba(249, 168, 212, 0.78);
+}
+
+.welcome-doodle-heart {
+  bottom: 22%;
+  left: clamp(12%, 18vw, 23%);
+  color: rgba(249, 168, 212, 0.72);
+}
+
+.welcome-doodle-star {
+  right: clamp(12%, 19vw, 24%);
+  bottom: 19%;
+  color: rgba(245, 196, 81, 0.78);
+}
+
+.welcome-swirl {
+  position: absolute;
+  z-index: 1;
+  width: min(25vw, 250px);
+  height: min(25vw, 250px);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.welcome-swirl-left {
+  left: -2%;
+  bottom: 6%;
+}
+
+.welcome-swirl-right {
+  right: -2%;
+  top: 8%;
+}
+
+@keyframes welcomeGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes welcomeSweep {
+  0%, 18% { background-position: -180% 0; }
+  48%, 100% { background-position: 180% 0; }
+}
+
+@keyframes welcomeButtonShine {
+  0%, 24% { transform: translateX(-24%); }
+  54%, 100% { transform: translateX(24%); }
+}
+
+@media (max-width: 640px) {
+  .welcome-content {
+    width: min(100% - 32px, 520px);
+    padding-top: 42px;
+    padding-bottom: 34px;
+  }
+
+  .welcome-eyebrow {
+    gap: 9px;
+    font-size: 0.52rem;
+    letter-spacing: 0.27em !important;
+  }
+
+  .welcome-eyebrow span {
+    width: 18px;
+  }
+
+  .welcome-title {
+    font-size: clamp(2.45rem, 12vw, 4.2rem);
+  }
+
+  .welcome-message {
+    max-width: 340px;
+    margin-top: 24px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .welcome-action-wrap {
+    margin-top: 28px;
+  }
+
+  .welcome-doodle-headphones {
+    top: 9%;
+    left: 7%;
+    transform: scale(0.75) rotate(-16deg);
+  }
+
+  .welcome-doodle-music {
+    top: 16%;
+    right: 8%;
+    transform: scale(0.78);
+  }
+
+  .welcome-doodle-heart {
+    bottom: 12%;
+    left: 8%;
+  }
+
+  .welcome-doodle-star {
+    right: 8%;
+    bottom: 13%;
+  }
+
+  .welcome-swirl {
+    width: 170px;
+    height: 170px;
+    opacity: 0.42;
+  }
+
+  .welcome-swirl-left {
+    left: -26%;
+    bottom: 3%;
+  }
+
+  .welcome-swirl-right {
+    right: -27%;
+    top: 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-title-gradient,
+  .welcome-title-sweep,
+  .welcome-button-shine {
+    animation: none;
+  }
+}
+
+
 .scrollbar-hide::-webkit-scrollbar {
   height: 8px;
 }
